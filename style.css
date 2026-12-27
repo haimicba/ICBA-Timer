@@ -1,0 +1,94 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e9eef0, #14202a);
+  --ink: light-dark(#182631, #e6edf0);
+  --muted: light-dark(#52636f, #9aabb6);
+  --tick-off: light-dark(#c3ced4, #31424e);
+  --accent: light-dark(#c8421f, #ff7a52);
+  --on-accent: light-dark(#ffffff, #14202a);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 400px);
+  display: grid;
+  gap: 24px;
+  justify-items: center;
+}
+
+h1 { margin: 0; font-size: 1.25rem; font-weight: 600; }
+
+.dial {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+}
+
+#ticks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#ticks line { stroke: var(--tick-off); stroke-width: 2.6; stroke-linecap: round; }
+#ticks line.on { stroke: var(--accent); }
+
+.time {
+  display: flex;
+  align-items: center;
+  font-size: clamp(2.4rem, 13vw, 3.4rem);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.time input {
+  width: 1.35em;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+.time input:not([readonly]):hover { background: var(--tick-off); }
+.time input[readonly] { cursor: default; }
+
+#status { margin: 4px 0 0; min-height: 1.5em; font-size: 0.875rem; color: var(--muted); }
+
+.presets, .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--tick-off);
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { opacity: 0.45; cursor: default; }
+
+.controls button { min-width: 120px; font-weight: 600; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+[data-state="done"] .time { color: var(--accent); font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="done"] #ticks { animation: pulse 1s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+}

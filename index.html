@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>טיימר</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%23e0532f' stroke-width='4'/><path d='M16 9v7l5 3' fill='none' stroke='%23e0532f' stroke-width='3'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="timer" data-state="idle">
+    <h1>טיימר</h1>
+
+    <div class="dial">
+      <svg id="ticks" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+      <div class="time" dir="ltr" role="group" aria-label="זמן">
+        <input id="hours" type="text" inputmode="numeric" maxlength="2" value="00" aria-label="שעות" autocomplete="off">
+        <span aria-hidden="true">:</span>
+        <input id="minutes" type="text" inputmode="numeric" maxlength="2" value="05" aria-label="דקות" autocomplete="off">
+        <span aria-hidden="true">:</span>
+        <input id="seconds" type="text" inputmode="numeric" maxlength="2" value="00" aria-label="שניות" autocomplete="off">
+      </div>
+      <p id="status" role="status">אפשר ללחוץ על הספרות ולשנות</p>
+    </div>
+
+    <div class="presets" role="group" aria-label="זמנים מוכנים">
+      <button type="button" data-minutes="1">דקה</button>
+      <button type="button" data-minutes="5">5 דק׳</button>
+      <button type="button" data-minutes="10">10 דק׳</button>
+      <button type="button" data-minutes="25">25 דק׳</button>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="toggle" class="primary">התחל</button>
+      <button type="button" id="reset">אפס</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
